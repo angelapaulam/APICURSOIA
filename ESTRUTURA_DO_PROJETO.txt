@@ -1,0 +1,244 @@
+📁 ESTRUTURA DO PROJETO - API DE COMPRAS
+
+════════════════════════════════════════════════════════════════
+
+Curso API IA/
+│
+├── 📄 package.json                      ✅ Configuração npm
+├── 📄 README.md                         ✅ Guia completo de uso
+├── 📄 EXEMPLOS.md                       ✅ Exemplos de requisições
+├── 📄 DOCUMENTACAO_TECNICA.md           ✅ Arquitetura e logs
+├── 📄 RESUMO_PROJETO.md                 ✅ Resumo da entrega
+├── 📄 GUIA_RAPIDO.txt                   ✅ Comece rápido aqui!
+│
+├── 📂 src/                              🗂️ Código-fonte
+│   │
+│   ├── 📄 server.js                     🚀 Servidor principal Express
+│   │   └── Inicializa a aplicação
+│   │   └── Registra middlewares e rotas
+│   │   └── Trata erros globais
+│   │
+│   ├── 📄 config.js                     ⚙️ Configuração global
+│   │   └── Variáveis de ambiente
+│   │   └── Sistema de Logger
+│   │   └── Constantes da aplicação
+│   │
+│   ├── 📄 swagger.js                    📚 Documentação Swagger
+│   │   └── Especificação OpenAPI
+│   │   └── Modelos de dados
+│   │   └── Definição de endpoints
+│   │
+│   ├── 📂 controllers/                  🎮 Camada de Controladores
+│   │   ├── userController.js            👤 Rotas de usuários
+│   │   │   └── POST   /api/users/register
+│   │   │   └── POST   /api/users/login
+│   │   │   └── GET    /api/users
+│   │   │   └── GET    /api/users/:id
+│   │   │
+│   │   ├── productController.js         📦 Rotas de produtos
+│   │   │   └── GET    /api/products
+│   │   │   └── GET    /api/products/:id
+│   │   │
+│   │   └── purchaseController.js        🛒 Rotas de compras
+│   │       └── POST   /api/purchases
+│   │       └── GET    /api/purchases
+│   │       └── GET    /api/purchases/:id
+│   │       └── GET    /api/purchases/admin/all
+│   │
+│   ├── 📂 services/                     ⚡ Camada de Serviços (Lógica)
+│   │   ├── AuthService.js               🔐 Autenticação JWT
+│   │   │   └── generateToken()
+│   │   │   └── verifyToken()
+│   │   │   └── validatePassword()
+│   │   │
+│   │   ├── UserService.js               👤 Lógica de usuários
+│   │   │   └── register()
+│   │   │   └── login()
+│   │   │   └── getUserById()
+│   │   │   └── getAllUsers()
+│   │   │
+│   │   ├── ProductService.js            📦 Lógica de produtos
+│   │   │   └── getAllProducts()
+│   │   │   └── getProductById()
+│   │   │   └── checkStock()
+│   │   │   └── updateStock()
+│   │   │
+│   │   └── PurchaseService.js           🛒 Lógica de compras
+│   │       └── createPurchase()
+│   │       └── getPurchasesByUserId()
+│   │       └── getPurchaseById()
+│   │       └── getAllPurchases()
+│   │
+│   ├── 📂 repositories/                 🗄️ Camada de Repositórios (Dados)
+│   │   ├── UserRepository.js            👤 Acesso a dados de usuários
+│   │   │   └── findAll()
+│   │   │   └── findById()
+│   │   │   └── findByEmail()
+│   │   │   └── create()
+│   │   │
+│   │   ├── ProductRepository.js         📦 Acesso a dados de produtos
+│   │   │   └── findAll()
+│   │   │   └── findById()
+│   │   │   └── updateStock()
+│   │   │
+│   │   └── PurchaseRepository.js        🛒 Acesso a dados de compras
+│   │       └── findAll()
+│   │       └── findById()
+│   │       └── findByUserId()
+│   │       └── create()
+│   │       └── updateStatus()
+│   │
+│   ├── 📂 models/                       📋 Camada de Modelos (Validação)
+│   │   ├── User.js                      👤 Modelo de usuário
+│   │   │   └── validate()
+│   │   │   └── isValidEmail()
+│   │   │
+│   │   ├── Product.js                   📦 Modelo de produto
+│   │   │   └── validate()
+│   │   │   └── hasStock()
+│   │   │   └── decreaseStock()
+│   │   │
+│   │   └── Purchase.js                  🛒 Modelo de compra
+│   │       └── validate()
+│   │       └── calculateTotal()
+│   │       └── getItemCount()
+│   │
+│   ├── 📂 middlewares/                  🔧 Middlewares
+│   │   ├── authMiddleware.js            🔐 Validação JWT
+│   │   │   └── authenticateToken()
+│   │   │   └── Verifica Authorization header
+│   │   │   └── Valida token
+│   │   │
+│   │   └── loggingMiddleware.js         📊 Logging HTTP
+│   │       └── loggingMiddleware()
+│   │       └── Registra método, path, status, duração
+│   │
+│   └── 📂 database/                     💾 Camada de Banco de Dados
+│       └── memory.js                    🗂️ Banco em memória
+│           └── Database class
+│           └── Usuários, Produtos, Compras
+│           └── Dados de teste
+│           └── Operações CRUD
+│
+├── 📂 node_modules/                     📦 Dependências (86 pacotes)
+│   └── express/
+│   └── jsonwebtoken/
+│   └── swagger-ui-express/
+│   └── uuid/
+│   └── ...
+│
+└── 📄 package-lock.json                 🔒 Lock de versões
+
+════════════════════════════════════════════════════════════════
+
+📊 ESTATÍSTICAS:
+
+Arquivos de código:        14 arquivos
+Linhas de código:          ~2000+ linhas
+Dependências:              4 dependências principais
+Endpoints:                 11 endpoints
+Modelos:                   3 modelos (User, Product, Purchase)
+Serviços:                  4 serviços (Auth, User, Product, Purchase)
+Repositórios:              3 repositórios
+Middlewares:               2 middlewares
+Documentação:              5 arquivos
+
+════════════════════════════════════════════════════════════════
+
+🎯 FLUXO DE UMA REQUISIÇÃO:
+
+Cliente
+   ↓
+HTTP Request (URL, Headers, Body)
+   ↓
+loggingMiddleware (registra início)
+   ↓
+authMiddleware (valida token se necessário)
+   ↓
+Controller (recebe, valida entrada)
+   ↓
+Service (implementa lógica de negócio)
+   ↓
+Repository (acessa banco de dados)
+   ↓
+Model (valida dados)
+   ↓
+Database (operações em memória)
+   ↓
+Response (JSON estruturado)
+   ↓
+loggingMiddleware (registra fim)
+   ↓
+Cliente
+
+════════════════════════════════════════════════════════════════
+
+🗂️ ORGANIZAÇÃO POR CAMADA:
+
+┌─────────────────────────────────────────────────────────┐
+│                    CLIENTE (Browser/cURL)               │
+└─────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────┐
+│          HTTP (Express, Middlewares, Routes)             │
+│  ✓ loggingMiddleware, authMiddleware                     │
+└─────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────┐
+│              CAMADA DE CONTROLLERS                       │
+│  ✓ Recebe requisições, valida, chama serviços           │
+└─────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────┐
+│              CAMADA DE SERVICES                          │
+│  ✓ Lógica de negócio, cálculos, coordenação             │
+└─────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────┐
+│              CAMADA DE REPOSITORIES                      │
+│  ✓ Abstração de dados, operações CRUD                   │
+└─────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────┐
+│              CAMADA DE MODELS                            │
+│  ✓ Validação, estrutura de dados                        │
+└─────────────────────────────────────────────────────────┘
+                           ↓
+┌─────────────────────────────────────────────────────────┐
+│          CAMADA DE DATABASE (Em Memória)                 │
+│  ✓ Usuários, Produtos, Compras                          │
+└─────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════
+
+📝 LOGGING POR ARQUIVO:
+
+src/server.js                → [Server] Inicialização, rotas não encontradas
+src/middlewares/            → [HTTP] Tempo de resposta
+                             → [AuthMiddleware] Validação de token
+src/controllers/            → [UserController, ProductController, PurchaseController]
+src/services/              → [UserService, ProductService, PurchaseService, AuthService]
+src/repositories/          → [UserRepository, ProductRepository, PurchaseRepository]
+src/database/memory.js     → [DATABASE] Inicialização de dados
+
+════════════════════════════════════════════════════════════════
+
+🚀 PRÓXIMAS CAMADAS (SUGERIDAS):
+
+Para expandir em produção, adicione:
+
+📂 config/                  → Diferentes ambientes (dev, test, prod)
+📂 validators/              → Validação customizada
+📂 utils/                   → Funções utilitárias
+📂 tests/                   → Testes automatizados
+📂 scripts/                 → Scripts de setup/deployment
+📄 .env                     → Variáveis de ambiente
+📄 .eslintrc               → Linting
+📄 .dockerignore           → Docker
+📄 Dockerfile              → Containerização
+
+════════════════════════════════════════════════════════════════
+
+✅ TUDO PRONTO PARA USO!
+
+👉 Próximo: Leia GUIA_RAPIDO.txt para começar!

@@ -1,0 +1,128 @@
+🚀 GUIA RÁPIDO - API DE COMPRAS
+
+════════════════════════════════════════════════════════════════
+                        COMECE AQUI!
+════════════════════════════════════════════════════════════════
+
+## 1️⃣ INSTALAR E INICIAR
+
+```bash
+npm install
+npm start
+```
+
+✅ Servidor iniciado em: http://localhost:3000
+
+## 2️⃣ TESTAR VIA NAVEGADOR
+
+Abra seu navegador e acesse:
+👉 http://localhost:3000/api/docs
+
+Você verá a documentação interativa do Swagger!
+
+## 3️⃣ TESTAR VIA LINHA DE COMANDO
+
+### A. Verificar Saúde
+```bash
+curl http://localhost:3000/health
+```
+
+### B. Listar Produtos (SEM LOGIN)
+```bash
+curl http://localhost:3000/api/products
+```
+
+### C. Fazer Login
+```bash
+curl -X POST http://localhost:3000/api/users/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"joao@example.com","password":"senha123"}'
+```
+
+Copie o "token" da resposta!
+
+### D. Usar o Token para Criar Compra
+```bash
+curl -X POST http://localhost:3000/api/purchases \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer <COLE_O_TOKEN_AQUI>" \
+  -d '{
+    "items": [
+      {"productId":"prod-001","quantity":1,"price":2500.00}
+    ]
+  }'
+```
+
+## 4️⃣ DADOS DE TESTE JÁ CARREGADOS
+
+### Usuários:
+- Email: joao@example.com / Senha: senha123
+- Email: maria@example.com / Senha: senha456
+- Email: pedro@example.com / Senha: senha789
+
+### Produtos:
+- prod-001: Notebook Dell - R$ 2.500,00
+- prod-002: Mouse Logitech - R$ 85,00
+- prod-003: Teclado Mecânico - R$ 350,00
+- prod-004: Monitor 27" - R$ 1.200,00
+- prod-005: Webcam Full HD - R$ 220,00
+- prod-006: Headset Gamer - R$ 320,00
+
+## 5️⃣ PRÓXIMOS PASSOS
+
+✅ Leia README.md para documentação completa
+✅ Consulte EXEMPLOS.md para mais exemplos
+✅ Veja DOCUMENTACAO_TECNICA.md para arquitetura
+
+════════════════════════════════════════════════════════════════
+
+## 📊 RESUMO DOS ENDPOINTS
+
+| Método | Endpoint | Autenticação | Descrição |
+|--------|----------|--------------|-----------|
+| GET | /health | ❌ | Verificar saúde |
+| POST | /api/users/register | ❌ | Registrar usuário |
+| POST | /api/users/login | ❌ | Login e obter token |
+| GET | /api/users | ✅ | Listar usuários |
+| GET | /api/users/:id | ✅ | Obter usuário |
+| GET | /api/products | ❌ | Listar produtos |
+| GET | /api/products/:id | ❌ | Obter produto |
+| POST | /api/purchases | ✅ | Criar compra |
+| GET | /api/purchases | ✅ | Minhas compras |
+| GET | /api/purchases/:id | ✅ | Detalhes da compra |
+
+════════════════════════════════════════════════════════════════
+
+## 🔑 COMO USAR TOKEN
+
+1. Copie o token do login
+2. No Swagger: Clique no botão "Authorize" (cadeado) e cole
+3. No curl: Adicione o header: Authorization: Bearer <token>
+
+════════════════════════════════════════════════════════════════
+
+## 🆘 PROBLEMAS?
+
+**Porta em uso?**
+```bash
+PORT=3001 npm start
+```
+
+**Erros de dependências?**
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+**Token expirado?**
+Faça login novamente!
+
+**Ver logs?**
+Veja a saída do console do servidor com timestamps ISO
+
+════════════════════════════════════════════════════════════════
+
+🎉 Pronto! Sua API está rodando!
+
+Dúvidas? Consulte a documentação:
+📖 http://localhost:3000/api/docs
