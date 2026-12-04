@@ -1,0 +1,513 @@
+{
+  "swagger": "src/docs/swagger.json",
+  "versao": "OpenAPI 3.0.0",
+  "titulo": "API de Compras",
+  "servidores": [
+    "http://localhost:3000"
+  ],
+  "base_path": "",
+  "total_operacoes": 10,
+  "total_variacoes": 22,
+  "operacoes": [
+    {
+      "operacao": "GET /health",
+      "resumo": "Verificar saúde da API",
+      "tags": [
+        "Health"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "API está funcionando",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "POST /api/users/register",
+      "resumo": "Registrar novo usuário",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            },
+            "password": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "email",
+            "password"
+          ]
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "Usuário registrado com sucesso",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "POST /api/users/login",
+      "resumo": "Login de usuário",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "password": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "email",
+            "password"
+          ]
+        }
+      },
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Login bem-sucedido, retorna token JWT",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "401",
+          "descricao": "Email ou senha incorretos",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "GET /api/users",
+      "resumo": "Listar todos os usuários",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Lista de usuários",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "401",
+          "descricao": "Não autorizado",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "GET /api/users/{id}",
+      "resumo": "Obter usuário específico",
+      "tags": [
+        "Usuários"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "string"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Dados do usuário",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "401",
+          "descricao": "Não autorizado",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "404",
+          "descricao": "Usuário não encontrado",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "GET /api/products",
+      "resumo": "Listar todos os produtos",
+      "tags": [
+        "Produtos"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Lista de produtos",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "GET /api/products/{id}",
+      "resumo": "Obter produto específico",
+      "tags": [
+        "Produtos"
+      ],
+      "requer_autenticacao": false,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "string"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Dados do produto",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "404",
+          "descricao": "Produto não encontrado",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "GET /api/purchases",
+      "resumo": "Listar compras do usuário",
+      "tags": [
+        "Compras"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Lista de compras do usuário",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "401",
+          "descricao": "Não autorizado",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "POST /api/purchases",
+      "resumo": "Criar nova compra",
+      "tags": [
+        "Compras"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [],
+      "corpo_requisicao": {
+        "obrigatorio": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "price": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "items"
+          ]
+        }
+      },
+      "respostas": [
+        {
+          "status": "201",
+          "descricao": "Compra realizada com sucesso",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "400",
+          "descricao": "Dados inválidos ou estoque insuficiente",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "401",
+          "descricao": "Não autorizado",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    },
+    {
+      "operacao": "GET /api/purchases/{id}",
+      "resumo": "Obter compra específica",
+      "tags": [
+        "Compras"
+      ],
+      "requer_autenticacao": true,
+      "parametros": [
+        {
+          "nome": "id",
+          "em": "path",
+          "obrigatorio": true,
+          "tipo": "string"
+        }
+      ],
+      "corpo_requisicao": null,
+      "respostas": [
+        {
+          "status": "200",
+          "descricao": "Dados da compra",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "401",
+          "descricao": "Não autorizado",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "403",
+          "descricao": "Acesso negado",
+          "content_type": null,
+          "tem_schema": false
+        },
+        {
+          "status": "404",
+          "descricao": "Compra não encontrada",
+          "content_type": null,
+          "tem_schema": false
+        }
+      ]
+    }
+  ],
+  "casos": [
+    {
+      "op": "GET /health",
+      "status": 200,
+      "dados": {}
+    },
+    {
+      "op": "POST /api/users/register",
+      "status": 201,
+      "dados": {
+        "name": "Teste",
+        "email": "teste999@example.com",
+        "password": "senha123"
+      }
+    },
+    {
+      "op": "POST /api/users/register",
+      "status": 400,
+      "dados": {
+        "name": "Joao",
+        "email": "joao@example.com",
+        "password": "senha123"
+      }
+    },
+    {
+      "op": "POST /api/users/login",
+      "status": 200,
+      "dados": {
+        "email": "joao@example.com",
+        "password": "senha123"
+      }
+    },
+    {
+      "op": "POST /api/users/login",
+      "status": 401,
+      "dados": {
+        "email": "joao@example.com",
+        "password": "errada"
+      }
+    },
+    {
+      "op": "GET /api/users",
+      "status": 200,
+      "token": true,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/users",
+      "status": 401,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/users/user-001",
+      "status": 200,
+      "token": true,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/users/user-001",
+      "status": 401,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/users/inexistente",
+      "status": 404,
+      "token": true,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/products",
+      "status": 200,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/products/prod-001",
+      "status": 200,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/products/inexistente",
+      "status": 404,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/purchases",
+      "status": 200,
+      "token": true,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/purchases",
+      "status": 401,
+      "dados": {}
+    },
+    {
+      "op": "POST /api/purchases",
+      "status": 201,
+      "token": true,
+      "dados": {
+        "items": [
+          {
+            "productId": "prod-001",
+            "quantity": 1,
+            "price": 2500
+          }
+        ]
+      }
+    },
+    {
+      "op": "POST /api/purchases",
+      "status": 400,
+      "token": true,
+      "dados": {
+        "items": [
+          {
+            "productId": "prod-001",
+            "quantity": 1000,
+            "price": 2500
+          }
+        ]
+      }
+    },
+    {
+      "op": "POST /api/purchases",
+      "status": 401,
+      "dados": {
+        "items": [
+          {
+            "productId": "prod-001",
+            "quantity": 1,
+            "price": 2500
+          }
+        ]
+      }
+    },
+    {
+      "op": "GET /api/purchases/purchase-001",
+      "status": 200,
+      "token": true,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/purchases/purchase-001",
+      "status": 401,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/purchases/inexistente",
+      "status": 404,
+      "token": true,
+      "dados": {}
+    },
+    {
+      "op": "GET /api/purchases/purchase-002",
+      "status": 403,
+      "token": "user-002",
+      "dados": {}
+    }
+  ]
+}

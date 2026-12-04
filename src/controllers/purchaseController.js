@@ -33,10 +33,7 @@ router.post('/', authenticateToken, (req, res) => {
     return res.status(400).json({ error: result.error });
   }
 
-  res.status(201).json({
-    message: 'Compra realizada com sucesso',
-    purchase: result.purchase
-  });
+  res.status(201).json(result.purchase);
 });
 
 // GET /api/purchases - Listar compras do usuário (protegido)
@@ -46,11 +43,8 @@ router.get('/', authenticateToken, (req, res) => {
   const userId = req.user.id;
   const result = purchaseService.getPurchasesByUserId(userId);
 
-  res.json({
-    message: 'Compras do usuário listadas com sucesso',
-    total: result.purchases.length,
-    purchases: result.purchases
-  });
+  res.set('X-Total-Count', result.purchases.length);
+  res.json(result.purchases);
 });
 
 // GET /api/purchases/:id - Obter compra específica (protegido)
@@ -69,10 +63,7 @@ router.get('/:id', authenticateToken, (req, res) => {
     return res.status(403).json({ error: 'Você não tem permissão para acessar esta compra' });
   }
 
-  res.json({
-    message: 'Compra obtida com sucesso',
-    purchase: result.purchase
-  });
+  res.json(result.purchase);
 });
 
 // GET /api/purchases/admin/all - Listar todas as compras (protegido)
@@ -82,11 +73,8 @@ router.get('/admin/all', authenticateToken, (req, res) => {
 
   const result = purchaseService.getAllPurchases();
 
-  res.json({
-    message: 'Todas as compras listadas com sucesso',
-    total: result.purchases.length,
-    purchases: result.purchases
-  });
+  res.set('X-Total-Count', result.purchases.length);
+  res.json(result.purchases);
 });
 
 module.exports = router;

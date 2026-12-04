@@ -14,11 +14,8 @@ router.get('/', (req, res) => {
 
   const result = productService.getAllProducts();
 
-  res.json({
-    message: 'Produtos listados com sucesso',
-    total: result.products.length,
-    products: result.products
-  });
+  res.set('X-Total-Count', result.products.length);
+  res.json(result.products);
 });
 
 // GET /api/products/:id - Obter produto específico
@@ -31,10 +28,7 @@ router.get('/:id', (req, res) => {
     return res.status(404).json({ error: result.error });
   }
 
-  res.json({
-    message: 'Produto obtido com sucesso',
-    product: result.product
-  });
+  res.json(result.product);
 });
 
 module.exports = router;

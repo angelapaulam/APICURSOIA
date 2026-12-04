@@ -1,0 +1,228 @@
+{
+  "funcionalidade": "Compras",
+  "url": "http://localhost:3000",
+  "swagger": "src/docs/swagger.json",
+  "dados_banco": "Produtos e Usuários",
+  "arquivo_dados": "README.md",
+  "variaveis": {
+    "emailJoao": "joao@example.com",
+    "senhaJoao": "senha123",
+    "emailMaria": "maria@example.com",
+    "senhaMaria": "senha456",
+    "emailPedro": "pedro@example.com",
+    "senhaPedro": "senha789",
+    "emailNovoUsuario": "teste{{$timestamp}}@example.com",
+    "senhaNovoUsuario": "senha123"
+  },
+  "casos": [
+    {
+      "id": "PREP01",
+      "preparacao": true,
+      "titulo": "Login de João para obter token",
+      "operacao": "POST /api/users/login",
+      "requisicao": {
+        "caminho": "/api/users/login",
+        "metodo": "POST",
+        "corpo": {
+          "email": "{{emailJoao}}",
+          "password": "{{senhaJoao}}"
+        }
+      },
+      "capturar": {
+        "tokenJoao": "token"
+      }
+    },
+    {
+      "id": "PREP02",
+      "preparacao": true,
+      "titulo": "Login de Maria para obter token",
+      "operacao": "POST /api/users/login",
+      "requisicao": {
+        "caminho": "/api/users/login",
+        "metodo": "POST",
+        "corpo": {
+          "email": "{{emailMaria}}",
+          "password": "{{senhaMaria}}"
+        }
+      },
+      "capturar": {
+        "tokenMaria": "token"
+      }
+    },
+    {
+      "id": "CT01",
+      "operacao": "POST /api/purchases",
+      "status_esperado": "201",
+      "titulo": "Criar compra com itens válidos",
+      "como_provocar": "Enviar requisição POST com itens de produtos existentes no estoque",
+      "requisicao": {
+        "caminho": "/api/purchases",
+        "metodo": "POST",
+        "headers": {
+          "Authorization": "Bearer {{tokenJoao}}"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": "prod-001",
+              "quantity": 1,
+              "price": 2500.00
+            },
+            {
+              "productId": "prod-002",
+              "quantity": 2,
+              "price": 85.00
+            }
+          ]
+        }
+      },
+      "capturar": {
+        "purchaseId": "purchase.id"
+      }
+    },
+    {
+      "id": "CT02",
+      "operacao": "POST /api/purchases",
+      "status_esperado": "400",
+      "titulo": "Criar compra com estoque insuficiente",
+      "como_provocar": "Enviar requisição com quantidade superior ao estoque disponível",
+      "requisicao": {
+        "caminho": "/api/purchases",
+        "metodo": "POST",
+        "headers": {
+          "Authorization": "Bearer {{tokenJoao}}"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": "prod-001",
+              "quantity": 100,
+              "price": 2500.00
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CT03",
+      "operacao": "POST /api/purchases",
+      "status_esperado": "401",
+      "titulo": "Criar compra sem autenticação",
+      "como_provocar": "Enviar requisição POST sem header Authorization",
+      "requisicao": {
+        "caminho": "/api/purchases",
+        "metodo": "POST",
+        "corpo": {
+          "items": [
+            {
+              "productId": "prod-001",
+              "quantity": 1,
+              "price": 2500.00
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CT04",
+      "operacao": "GET /api/purchases",
+      "status_esperado": "200",
+      "titulo": "Listar compras do usuário autenticado",
+      "como_provocar": "Enviar GET com token JWT válido",
+      "requisicao": {
+        "caminho": "/api/purchases",
+        "metodo": "GET",
+        "headers": {
+          "Authorization": "Bearer {{tokenJoao}}"
+        }
+      }
+    },
+    {
+      "id": "CT05",
+      "operacao": "GET /api/purchases",
+      "status_esperado": "401",
+      "titulo": "Listar compras sem autenticação",
+      "como_provocar": "Enviar GET sem header Authorization",
+      "requisicao": {
+        "caminho": "/api/purchases",
+        "metodo": "GET"
+      }
+    },
+    {
+      "id": "CT06",
+      "operacao": "GET /api/purchases/{id}",
+      "status_esperado": "200",
+      "titulo": "Obter compra específica do usuário",
+      "como_provocar": "Enviar GET com ID de compra existente do usuário autenticado",
+      "requisicao": {
+        "caminho": "/api/purchases/purchase-001",
+        "metodo": "GET",
+        "headers": {
+          "Authorization": "Bearer {{tokenJoao}}"
+        }
+      }
+    },
+    {
+      "id": "CT07",
+      "operacao": "GET /api/purchases/{id}",
+      "status_esperado": "404",
+      "titulo": "Obter compra inexistente",
+      "como_provocar": "Enviar GET com ID de compra que não existe",
+      "requisicao": {
+        "caminho": "/api/purchases/compra-inexistente-999999",
+        "metodo": "GET",
+        "headers": {
+          "Authorization": "Bearer {{tokenJoao}}"
+        }
+      }
+    },
+    {
+      "id": "CT08",
+      "operacao": "GET /api/purchases/{id}",
+      "status_esperado": "403",
+      "titulo": "Acessar compra de outro usuário (Acesso Negado)",
+      "como_provocar": "Usuário autenticado tenta acessar compra de outro usuário",
+      "requisicao": {
+        "caminho": "/api/purchases/purchase-002",
+        "metodo": "GET",
+        "headers": {
+          "Authorization": "Bearer {{tokenJoao}}"
+        }
+      }
+    },
+    {
+      "id": "CT09",
+      "operacao": "GET /api/purchases/{id}",
+      "status_esperado": "401",
+      "titulo": "Obter compra sem autenticação",
+      "como_provocar": "Enviar GET sem header Authorization",
+      "requisicao": {
+        "caminho": "/api/purchases/purchase-001",
+        "metodo": "GET"
+      }
+    },
+    {
+      "id": "CT10",
+      "operacao": "POST /api/purchases",
+      "status_esperado": "201",
+      "titulo": "Criar compra com um único item",
+      "como_provocar": "Enviar POST com um único item no array",
+      "requisicao": {
+        "caminho": "/api/purchases",
+        "metodo": "POST",
+        "headers": {
+          "Authorization": "Bearer {{tokenMaria}}"
+        },
+        "corpo": {
+          "items": [
+            {
+              "productId": "prod-003",
+              "quantity": 2,
+              "price": 350.00
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

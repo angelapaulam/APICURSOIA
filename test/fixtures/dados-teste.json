@@ -1,0 +1,85 @@
+{
+  "usuarios": [
+    {
+      "id": "user-001",
+      "nome": "João Silva",
+      "email": "joao@example.com",
+      "senha": "senha123"
+    },
+    {
+      "id": "user-002",
+      "nome": "Maria Santos",
+      "email": "maria@example.com",
+      "senha": "senha456"
+    },
+    {
+      "id": "user-003",
+      "nome": "Pedro Oliveira",
+      "email": "pedro@example.com",
+      "senha": "senha789"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "prod-001",
+      "nome": "Notebook Dell",
+      "descricao": "Notebook com processador Intel i7",
+      "preco": 2500.00,
+      "estoque": 15
+    },
+    {
+      "id": "prod-002",
+      "nome": "Mouse Logitech",
+      "descricao": "Mouse sem fio com precisão alta",
+      "preco": 85.00,
+      "estoque": 50
+    },
+    {
+      "id": "prod-003",
+      "nome": "Teclado Mecânico",
+      "descricao": "Teclado mecânico RGB",
+      "preco": 350.00,
+      "estoque": 25
+    },
+    {
+      "id": "prod-004",
+      "nome": "Monitor 27 polegadas",
+      "descricao": "Monitor Full HD com 144Hz",
+      "preco": 1200.00,
+      "estoque": 10
+    }
+  ],
+  "compras": [
+    {
+      "id": "purchase-001",
+      "usuarioId": "user-001",
+      "items": [
+        {
+          "produtoId": "prod-001",
+          "quantidade": 1,
+          "preco": 2500.00
+        },
+        {
+          "produtoId": "prod-002",
+          "quantidade": 2,
+          "preco": 85.00
+        }
+      ],
+      "totalPreco": 2670.00,
+      "status": "completed"
+    },
+    {
+      "id": "purchase-002",
+      "usuarioId": "user-002",
+      "items": [
+        {
+          "produtoId": "prod-003",
+          "quantidade": 1,
+          "preco": 350.00
+        }
+      ],
+      "totalPreco": 350.00,
+      "status": "completed"
+    }
+  ]
+}

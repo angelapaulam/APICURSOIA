@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "funcionalidade": "API de Compras",
+    "url": "http://localhost:3000",
+    "swagger": "src/docs/swagger.json",
+    "versao_swagger": "OpenAPI 3.0.0",
+    "titulo_swagger": "API de Compras",
+    "dados_banco": "",
+    "arquivo_dados": "",
+    "executado_em": "2026-12-04T18:46:33.564Z",
+    "total_variacoes": 22,
+    "variacoes_sem_caso": [
+      {
+        "operacao": "GET /health",
+        "status": "200"
+      },
+      {
+        "operacao": "POST /api/users/register",
+        "status": "201"
+      },
+      {
+        "operacao": "POST /api/users/register",
+        "status": "400"
+      },
+      {
+        "operacao": "POST /api/users/login",
+        "status": "200"
+      },
+      {
+        "operacao": "POST /api/users/login",
+        "status": "401"
+      },
+      {
+        "operacao": "GET /api/users",
+        "status": "200"
+      },
+      {
+        "operacao": "GET /api/users",
+        "status": "401"
+      },
+      {
+        "operacao": "GET /api/users/{id}",
+        "status": "200"
+      },
+      {
+        "operacao": "GET /api/users/{id}",
+        "status": "401"
+      },
+      {
+        "operacao": "GET /api/users/{id}",
+        "status": "404"
+      },
+      {
+        "operacao": "GET /api/products",
+        "status": "200"
+      },
+      {
+        "operacao": "GET /api/products/{id}",
+        "status": "200"
+      },
+      {
+        "operacao": "GET /api/products/{id}",
+        "status": "404"
+      },
+      {
+        "operacao": "GET /api/purchases",
+        "status": "200"
+      },
+      {
+        "operacao": "GET /api/purchases",
+        "status": "401"
+      },
+      {
+        "operacao": "POST /api/purchases",
+        "status": "201"
+      },
+      {
+        "operacao": "POST /api/purchases",
+        "status": "400"
+      },
+      {
+        "operacao": "POST /api/purchases",
+        "status": "401"
+      },
+      {
+        "operacao": "GET /api/purchases/{id}",
+        "status": "200"
+      },
+      {
+        "operacao": "GET /api/purchases/{id}",
+        "status": "401"
+      },
+      {
+        "operacao": "GET /api/purchases/{id}",
+        "status": "403"
+      },
+      {
+        "operacao": "GET /api/purchases/{id}",
+        "status": "404"
+      }
+    ],
+    "casos_fora_do_inventario": [],
+    "resumo": {
+      "testes": 0,
+      "conforme": 0,
+      "nao_conforme": 0,
+      "nao_verificado": 0,
+      "nao_executado": 0,
+      "erro_execucao": 0,
+      "com_avisos": 0
+    }
+  },
+  "casos": []
+}

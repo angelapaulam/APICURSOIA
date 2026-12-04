@@ -25,10 +25,7 @@ router.post('/register', (req, res) => {
     return res.status(400).json({ error: result.error });
   }
 
-  res.status(201).json({
-    message: 'Usuário registrado com sucesso',
-    user: result.user
-  });
+  res.status(201).json(result.user);
 });
 
 // POST /api/users/login - Login de usuário
@@ -49,7 +46,6 @@ router.post('/login', (req, res) => {
   }
 
   res.json({
-    message: 'Login bem-sucedido',
     token: result.token,
     user: result.user
   });
@@ -60,16 +56,13 @@ router.get('/', authenticateToken, (req, res) => {
   Logger.log('UserController', 'GET /api/users');
 
   const users = userService.getAllUsers();
-  res.json({
-    message: 'Usuários listados com sucesso',
-    total: users.length,
-    users: users.map(u => ({
-      id: u.id,
-      name: u.name,
-      email: u.email,
-      createdAt: u.createdAt
-    }))
-  });
+  res.set('X-Total-Count', users.length);
+  res.json(users.map(u => ({
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    createdAt: u.createdAt
+  })));
 });
 
 // GET /api/users/:id - Obter usuário específico (protegido)
@@ -84,13 +77,10 @@ router.get('/:id', authenticateToken, (req, res) => {
   }
 
   res.json({
-    message: 'Usuário obtido com sucesso',
-    user: {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      createdAt: user.createdAt
-    }
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    createdAt: user.createdAt
   });
 });
 
