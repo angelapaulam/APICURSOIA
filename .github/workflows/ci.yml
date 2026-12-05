@@ -1,0 +1,72 @@
+name: Testes da API
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes automatizados
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PORT: 3000
+      API_BASE_URL: http://127.0.0.1:3000
+      TEST_USER_1_ID: user-001
+      TEST_USER_1_EMAIL: joao@example.com
+      TEST_USER_1_PASSWORD: senha123
+      TEST_USER_2_EMAIL: maria@example.com
+      TEST_USER_2_PASSWORD: senha456
+
+    steps:
+      - name: Clonar o projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Iniciar API
+        run: |
+          npm start > "$RUNNER_TEMP/api.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/api.pid"
+
+      - name: Aguardar API
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 1 "$API_BASE_URL/health" > /dev/null; then
+              echo "API disponível."
+              exit 0
+            fi
+            if ! kill -0 "$(cat "$RUNNER_TEMP/api.pid")" 2>/dev/null; then
+              echo "A API encerrou antes de ficar disponível."
+              exit 1
+            fi
+            sleep 1
+          done
+          echo "A API não ficou disponível após 30 tentativas."
+          exit 1
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Exibir logs da API em caso de falha
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/api.log" ]; then
+            cat "$RUNNER_TEMP/api.log"
+          fi
