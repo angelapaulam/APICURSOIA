@@ -52,7 +52,7 @@ jobs:
               echo "API disponível."
               exit 0
             fi
-            if ! kill -0 "$(cat "$RUNNER_TEMP/api.pid") 2>/dev/null; then
+            if ! kill -0 "$(cat "$RUNNER_TEMP/api.pid")" 2>/dev/null; then
               echo "A API encerrou antes de ficar disponível."
               exit 1
             fi
