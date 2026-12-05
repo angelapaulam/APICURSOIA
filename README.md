@@ -47,6 +47,29 @@ npm run dev
 
 O servidor iniciará na porta `3000` por padrão.
 
+## Testes de performance com K6
+
+Execute o teste somente em uma instância isolada: ele cadastra usuários e
+realiza uma compra por usuário virtual, consumindo o estoque. Reinicie a API
+antes de cada execução para restaurar os dados em memória.
+
+Com o K6 instalado, inicie a API e, em outro terminal PowerShell, execute:
+
+```powershell
+New-Item -ItemType Directory -Force -Path k6\reports
+k6 run k6\performance.js
+```
+
+Por padrão o teste usa `http://127.0.0.1:3000`. Para outra instância isolada,
+defina `$env:K6_BASE_URL` antes de executar o K6. O teste sobe para 50 usuários
+em 5 segundos e os mantém por 30 segundos. Cada operação exige p95 inferior
+a 200 ms, ao menos 50 requisições e nenhuma falha HTTP. O cadastro e a compra
+são executados uma vez por usuário; as demais operações são repetidas.
+
+O relatório HTML e o resumo JSON são gravados em `k6/reports/`, pasta ignorada
+pelo Git. O teste falha se os limites ou as verificações de resposta não forem
+atingidos.
+
 ## Endpoints
 
 ### Health Check
